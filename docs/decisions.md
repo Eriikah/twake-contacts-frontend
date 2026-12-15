@@ -185,3 +185,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: [#762](https://github.com/linagora/twake-contacts-frontend/issues/762)
 - Why: Twake Mail takes seconds to load in its frame, and an empty dialog does not say so. The skeleton lives in twake-libs so that Calendar shows the same one.
 - Scope: both, `MailComposerDialog.tsx` of @contacts/common.
+
+## 2026-12-15, [Product] The shared `contrast` theme opens the page in high contrast
+
+- Decision: refines the decision of 2026-11-27, "The theme comes from the account, the debug toggles store nothing". The `theme` of the `core` user configuration takes the values the Twake common settings write, `light`, `dark`, `auto` and `contrast`; `contrast` is applied as the twake-mui `contrast` scheme. Any other value still gives the light theme.
+- Decided by: Camille Moussu, in a Claude Code session on branch `fix/shared-contrast-theme`, 2026-12-15
+- Why: a user who picks the high contrast theme in the common settings must see it in Contacts too, as in the other Twake apps.
+- Scope: both, `SettingsSlice` and `themeSelectors` of @contacts/common.
