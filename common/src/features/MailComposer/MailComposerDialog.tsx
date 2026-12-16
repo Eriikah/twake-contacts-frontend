@@ -8,6 +8,7 @@ import {
   DialogActions,
   DialogContent,
   DialogContentText,
+  DialogDragHandle,
   DialogTitle,
   useBreakpoints
 } from '@linagora/twake-mui'
@@ -102,6 +103,7 @@ export const MailComposerDialog: React.FC<MailComposerDialogProps> = ({
   return (
     <Dialog
       open
+      draggable
       onClose={handleCancel}
       // On desktop the composer is wider (800px) than tall (32rem), the height
       // capped to the window by MUI; on mobile it fills the screen
@@ -140,6 +142,16 @@ export const MailComposerDialog: React.FC<MailComposerDialogProps> = ({
         data-testid="mail-composer-frame"
         className={`u-flex u-flex-auto u-ov-hidden${status === 'ready' ? '' : ' u-hide'}`}
       />
+      {/* The page gets no pointer events from the frame: an invisible handle
+          over the title of Mail's header moves the dialog, leaving Mail's
+          close button (the last 48px) free. Its height is a padding: twake-css
+          has no 3rem height */}
+      {!isMobile && !isFailed && (
+        <DialogDragHandle
+          data-testid="mail-composer-drag-handle"
+          className="u-pos-absolute u-top-0 u-left-0 u-right-xxl u-pt-3"
+        />
+      )}
     </Dialog>
   )
 }
